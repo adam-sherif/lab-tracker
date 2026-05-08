@@ -1,0 +1,689 @@
+/* ================================================================
+   LAB 02 (CSS): External stylesheet — Responsive layout using
+   CSS Grid & Flexbox. Card-based UI with Dark Mode support.
+   ================================================================ */
+
+/* ── 1. CSS Custom Properties (Variables) ───────────────────────── */
+/* Light mode defaults */
+:root {
+  --bg-page:        #f4f1eb;
+  --bg-card:        #ffffff;
+  --bg-header:      #1a1a2e;
+  --bg-form:        #ffffff;
+  --bg-input:       #f9f7f3;
+  --bg-stat:        #ffffff;
+
+  --text-primary:   #1a1a2e;
+  --text-secondary: #5a5a7a;
+  --text-muted:     #9090a8;
+  --text-on-dark:   #ffffff;
+
+  --accent:         #e8603a;
+  --accent-hover:   #d04f2a;
+  --accent-light:   #fdf0ec;
+
+  --border:         #e4e0d8;
+  --border-input:   #dbd7cf;
+  --shadow-card:    0 2px 12px rgba(26, 26, 46, 0.07);
+  --shadow-hover:   0 8px 28px rgba(26, 26, 46, 0.13);
+
+  --status-done-bg:    #e6f9f0;
+  --status-done-text:  #1a7a4a;
+  --status-prog-bg:    #fff8e1;
+  --status-prog-text:  #b07000;
+  --status-none-bg:    #fdecea;
+  --status-none-text:  #c0392b;
+
+  --radius-card:    14px;
+  --radius-input:   10px;
+  --radius-btn:     10px;
+
+  --font-display:   'Syne', sans-serif;
+  --font-body:      'Plus Jakarta Sans', sans-serif;
+  --font-mono:      'JetBrains Mono', monospace;
+
+  --transition:     0.22s ease;
+}
+
+/* Dark mode — toggled by adding [data-theme="dark"] to <html> */
+[data-theme="dark"] {
+  --bg-page:        #0f0f1a;
+  --bg-card:        #1a1a2e;
+  --bg-header:      #080810;
+  --bg-form:        #1a1a2e;
+  --bg-input:       #252540;
+  --bg-stat:        #1e1e35;
+
+  --text-primary:   #e8e6f0;
+  --text-secondary: #a0a0c0;
+  --text-muted:     #6060808;
+
+  --border:         #2e2e50;
+  --border-input:   #3a3a60;
+  --shadow-card:    0 2px 16px rgba(0, 0, 0, 0.4);
+  --shadow-hover:   0 8px 32px rgba(0, 0, 0, 0.55);
+
+  --status-done-bg:    #0d2b1f;
+  --status-done-text:  #4ade80;
+  --status-prog-bg:    #2b2000;
+  --status-prog-text:  #fbbf24;
+  --status-none-bg:    #2b0e0e;
+  --status-none-text:  #f87171;
+
+  --accent-light:   #2a1510;
+}
+
+
+/* ── 2. Reset & Base ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--transition), color var(--transition);
+  /* Subtle dot-grid background pattern */
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+
+/* ── 3. Header ───────────────────────────────────────────────────── */
+/* LAB 02: Flexbox layout for header */
+.site-header {
+  background-color: var(--bg-header);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  /* LAB 02: Flexbox */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-on-dark);
+  letter-spacing: -0.5px;
+}
+
+/* Dark Mode Toggle Button */
+.theme-toggle {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--text-on-dark);
+  border-radius: 50px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.theme-toggle:hover {
+  background: rgba(255,255,255,0.18);
+  transform: scale(1.05);
+}
+
+/* Hide/show sun or moon based on theme */
+[data-theme="light"] .moon { display: none; }
+[data-theme="dark"]  .sun  { display: none; }
+
+
+/* ── 4. Main Layout ──────────────────────────────────────────────── */
+main {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px 24px 48px;
+}
+
+
+/* ── 5. Hero / Stats Section ─────────────────────────────────────── */
+.hero-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+/* LAB 02: Flexbox stats row */
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.stat-chip {
+  background: var(--bg-stat);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 24px;
+  min-width: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.stat-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.stat-lbl {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+
+/* ── 6. Form Section ─────────────────────────────────────────────── */
+.form-section {
+  background: var(--bg-form);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-card);
+  transition: background var(--transition);
+}
+
+/* Edit mode banner */
+.edit-banner {
+  background: var(--accent-light);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  display: none; /* shown by JS during edit */
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  letter-spacing: -0.3px;
+}
+
+/* LAB 02: CSS Grid for form layout */
+.lab-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-secondary);
+}
+
+.field-group input,
+.field-group select {
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-input);
+  border-radius: var(--radius-input);
+  padding: 11px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition), background var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  border-color: var(--accent);
+  background: var(--bg-card);
+}
+
+.field-group input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Form action buttons span full width */
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 12px 24px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  flex: 1;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-cancel {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-btn);
+  padding: 12px 20px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: none; /* shown only in edit mode by JS */
+  transition: all var(--transition);
+}
+
+.btn-cancel:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+
+/* ── 7. Filter Bar ───────────────────────────────────────────────── */
+/* LAB 02: Flexbox filter row */
+.filter-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 200px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-input);
+  border-radius: var(--radius-input);
+  padding: 11px 16px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.filter-select {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-input);
+  border-radius: var(--radius-input);
+  padding: 11px 16px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  cursor: pointer;
+  transition: border-color var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 150px;
+}
+
+.filter-select:focus {
+  border-color: var(--accent);
+}
+
+
+/* ── 8. Cards Grid ───────────────────────────────────────────────── */
+/* LAB 02: CSS Grid for card layout */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+/* Individual Lab Card */
+.lab-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* Slide-in animation when card is added */
+  animation: cardIn 0.3s ease forwards;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.lab-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Card top row: number badge + subject */
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+/* Status badge */
+.status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.completed  { background: var(--status-done-bg);  color: var(--status-done-text); }
+.status-badge.in-progress{ background: var(--status-prog-bg);  color: var(--status-prog-text); }
+.status-badge.not-started{ background: var(--status-none-bg);  color: var(--status-none-text); }
+
+/* Card title and subject */
+.card-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.card-subject {
+  font-size: 13px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.card-subject::before {
+  content: "📖";
+  font-size: 12px;
+}
+
+/* Grade display */
+.card-grade {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.grade-num {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.grade-denom {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.grade-bar-track {
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.grade-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* Card date */
+.card-date {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* Card action buttons */
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* LAB 06 & 07: These buttons use data-* attributes for Event Delegation */
+.btn-edit,
+.btn-delete {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition);
+}
+
+.btn-edit {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn-edit:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-delete {
+  background: var(--status-none-bg);
+  color: var(--status-none-text);
+}
+
+.btn-delete:hover {
+  opacity: 0.75;
+}
+
+
+/* ── 9. Empty State ──────────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  display: none; /* toggled by JS */
+}
+
+.empty-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+
+/* ── 10. Footer ──────────────────────────────────────────────────── */
+.site-footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+}
+
+
+/* ── 11. Responsive Breakpoints ──────────────────────────────────── */
+/* LAB 02 (CSS): Responsive layout adjustments */
+
+/* Tablet */
+@media (max-width: 768px) {
+  main {
+    padding: 24px 16px 40px;
+  }
+
+  .lab-form {
+    /* Stack form to single column on tablet */
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: 30px;
+  }
+
+  .form-section {
+    padding: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .header-inner {
+    padding: 0 16px;
+  }
+
+  .logo-text {
+    font-size: 17px;
+  }
+
+  .stats-row {
+    gap: 8px;
+  }
+
+  .stat-chip {
+    padding: 10px 16px;
+    min-width: 85px;
+  }
+
+  .stat-num {
+    font-size: 24px;
+  }
+
+  .filter-section {
+    flex-direction: column;
+  }
+
+  .filter-select {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}

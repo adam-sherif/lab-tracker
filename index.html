@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!-- LAB 08 (BOM): data-theme attribute is toggled by JS to switch dark/light mode -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyTrack – Lab Progress Manager</title>
+
+  <!-- LAB 02 (CSS): External stylesheet — not inline, not embedded -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Fonts (CSS service, not a JS library/framework) -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       LAB 01 (HTML): Semantic <header> element
+       ============================================================ -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- App Logo / Title -->
+      <div class="logo">
+        <div class="logo-icon">ST</div>
+        <span class="logo-text">StudyTrack</span>
+      </div>
+
+      <!-- LAB 02 (CSS): Dark Mode toggle button -->
+      <!-- LAB 06 (DOM): Accessed via querySelector in script.js -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="sun">☀︎</span>
+        <span class="moon">☽</span>
+      </button>
+
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       LAB 01 (HTML): Semantic <main> element
+       ============================================================ -->
+  <main>
+
+    <!-- ── Hero / Stats Section ── -->
+    <section class="hero-section">
+      <h2 class="hero-title">Your Lab Dashboard</h2>
+      <p class="hero-sub">Track every lab. Monitor your progress. Stay ahead.</p>
+
+      <!-- Stats Cards — values updated by JS -->
+      <div class="stats-row">
+        <div class="stat-chip">
+          <span class="stat-num" id="statTotal">0</span>
+          <span class="stat-lbl">Total Labs</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num" id="statDone">0</span>
+          <span class="stat-lbl">Completed</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num" id="statProgress">0</span>
+          <span class="stat-lbl">In Progress</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num" id="statAvg">—</span>
+          <span class="stat-lbl">Avg Grade</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── Add Lab Form Section ── -->
+    <section class="form-section">
+
+      <!-- Edit mode banner — hidden by default, shown by JS -->
+      <div class="edit-banner" id="editBanner">
+        ✏️ Edit Mode — Modify the lab below and click Update
+      </div>
+
+      <h3 class="section-title" id="formTitle">Add New Lab</h3>
+
+      <!-- LAB 01 (HTML): Form with multiple input types + proper <label> tags -->
+      <!-- LAB 06 (DOM): Accessed with querySelector; submit handled by addEventListener -->
+      <form id="labForm" class="lab-form" novalidate>
+
+        <!-- Input Type: text -->
+        <div class="field-group">
+          <label for="labName">Lab Name</label>
+          <input
+            type="text"
+            id="labName"
+            placeholder="e.g. Lab 03 – JS Basics"
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Input Type: text -->
+        <div class="field-group">
+          <label for="labSubject">Subject / Course</label>
+          <input
+            type="text"
+            id="labSubject"
+            placeholder="e.g. Web Development"
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Input Type: select -->
+        <div class="field-group">
+          <label for="labStatus">Status</label>
+          <select id="labStatus">
+            <option value="not-started">Not Started</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+
+        <!-- Input Type: number -->
+        <div class="field-group">
+          <label for="labGrade">Grade (0 – 100)</label>
+          <input
+            type="number"
+            id="labGrade"
+            placeholder="e.g. 85"
+            min="0"
+            max="100"
+          />
+        </div>
+
+        <!-- Form Action Buttons -->
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="submitBtn">+ Add Lab</button>
+          <!-- Cancel button only visible during edit mode -->
+          <button type="button" class="btn-cancel" id="cancelBtn">✕ Cancel</button>
+        </div>
+
+      </form>
+    </section>
+
+
+    <!-- ── Filter / Search Section ── -->
+    <section class="filter-section">
+
+      <!-- LAB 03 & 04 (JS Logic): Input drives the search/filter logic in script.js -->
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="🔍  Search by name or subject..."
+      />
+
+      <select id="filterStatus" class="filter-select">
+        <option value="all">All Statuses</option>
+        <option value="not-started">Not Started</option>
+        <option value="in-progress">In Progress</option>
+        <option value="completed">Completed</option>
+      </select>
+
+    </section>
+
+
+    <!-- ── Cards Display Area ── -->
+    <!-- LAB 06 & 07 (DOM): Cards are created/removed here dynamically by JS -->
+    <!-- LAB 06 & 07 (DOM): Event Delegation — one listener on this parent handles all card button clicks -->
+    <section class="cards-section">
+      <div class="cards-grid" id="cardsGrid">
+        <!-- Lab cards are injected here by renderCards() in script.js -->
+      </div>
+
+      <!-- Shown when there are no labs to display -->
+      <div class="empty-state" id="emptyState">
+        <span class="empty-icon">📭</span>
+        <p>No labs found. Add your first one above!</p>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       LAB 01 (HTML): Semantic <footer> element
+       ============================================================ -->
+  <footer class="site-footer">
+    <p>StudyTrack &mdash; Vanilla HTML · CSS · JS &nbsp;|&nbsp; Lab Project</p>
+  </footer>
+
+
+  <!-- LAB 05 (Functions): All JS is in an external file, organized into arrow functions -->
+  <script src="script.js"></script>
+
+</body>
+</html>
